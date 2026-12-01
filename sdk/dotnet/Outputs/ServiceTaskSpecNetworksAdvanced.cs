@@ -28,6 +28,7 @@ namespace Pulumi.Docker.Outputs
         /// <summary>
         /// Deprecated attribute. The name/id of the docker network. Conflicts with `Id` attribute.
         /// </summary>
+        [Obsolete(@"Use the id attribute.")]
         public readonly string? Name;
 
         [OutputConstructor]
@@ -43,7 +44,9 @@ namespace Pulumi.Docker.Outputs
             Aliases = aliases;
             DriverOpts = driverOpts;
             Id = id;
+#pragma warning disable CS0618
             Name = name;
+#pragma warning restore CS0618
         }
     }
 }

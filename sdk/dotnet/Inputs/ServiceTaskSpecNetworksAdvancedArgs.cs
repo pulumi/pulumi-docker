@@ -46,6 +46,7 @@ namespace Pulumi.Docker.Inputs
         /// Deprecated attribute. The name/id of the docker network. Conflicts with `Id` attribute.
         /// </summary>
         [Input("name")]
+        [Obsolete(@"Use the id attribute.")]
         public Input<string>? Name { get; set; }
 
         public ServiceTaskSpecNetworksAdvancedArgs()

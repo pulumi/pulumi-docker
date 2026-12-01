@@ -28,18 +28,12 @@ Use the navigation to the left to read about the available resources.
 
 
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
+```bash
+pulumi config set docker:host unix:///var/run/docker.sock
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as docker from "@pulumi/docker";
@@ -55,16 +49,6 @@ const foo = new docker.Container("foo", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
-```
-
 ```python
 import pulumi
 import pulumi_docker as docker
@@ -79,16 +63,6 @@ foo = docker.Container("foo",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -116,16 +90,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
-```
-
 ```go
 package main
 
@@ -159,16 +123,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
-```
-
-```yaml
 resources:
   # Pulls the image
   ubuntu:
@@ -185,16 +139,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    docker:host:
-        value: unix:///var/run/docker.sock
-
-```
-
 ```java
 package generated_program;
 
@@ -267,20 +211,12 @@ resource "docker_container" "foo" {
 You can also use the `ssh` protocol to connect to the docker host on a remote machine.
 The configuration would look as follows:
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    docker:host:
-        value: ssh://user@remote-host:22
-    docker:sshOpts:
-        value:
-            - -o
-            - StrictHostKeyChecking=no
-            - -o
-            - UserKnownHostsFile=/dev/null
-
+```bash
+pulumi config set docker:host ssh://user@remote-host:22
+pulumi config set --path 'docker:sshOpts[0]' -o
+pulumi config set --path 'docker:sshOpts[1]' StrictHostKeyChecking=no
+pulumi config set --path 'docker:sshOpts[2]' -o
+pulumi config set --path 'docker:sshOpts[3]' UserKnownHostsFile=/dev/null
 ```
 
 When using a remote host, the daemon configuration on the remote host can apply default configuration to your resources when running `pulumi up`, for example by applying log options to containers. When running `pulumi preview` the next time, it will show up as a diff. In such cases it is recommended to use the `ignoreChanges` lifecycle meta-argument to ignore the changing attribute (See this issue for more information).
@@ -297,6 +233,17 @@ If you want to use an insecure http registry, please explicitly specify the `add
 
 > **Note**
 The config file is loaded from the machine `pulumi` runs on. This also applies when the specified docker host is on another machine.
+
+```bash
+pulumi config set docker:host tcp://localhost:2376
+pulumi config set --path 'docker:registryAuth[0].address' registry-1.docker.io
+pulumi config set --path 'docker:registryAuth[0].configFile' '~/.docker/config.json'
+pulumi config set --path 'docker:registryAuth[1].address' registry.my.company.com
+pulumi config set --path 'docker:registryAuth[1].configFileContent' <plain_content_of_config_file>
+pulumi config set --path 'docker:registryAuth[2].address' quay.io:8181
+pulumi config set --path 'docker:registryAuth[2].username' someuser
+pulumi config set --secret --path 'docker:registryAuth[2].password' somepass
+```
 
 > **Note**
 When passing in a config file either the corresponding `auth` string of the repository is read or the os specific
@@ -326,24 +273,15 @@ An example content of the file `~/.docker/config.json` on macOS may look like fo
 Specify certificate information either with a directory or
 directly with the content of the files for connecting to the Docker host via TLS.
 
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime:
-config:
-    docker:caMaterial:
-        value: ~/.docker/ca.pem
-    docker:certMaterial:
-        value: ~/.docker/cert.pem
-    docker:certPath:
-        value: ~/.docker
-    docker:host:
-        value: tcp://your-host-ip:2376/
-    docker:keyMaterial:
-        value: ~/.docker/key.pem
-
+```bash
+pulumi config set docker:host tcp://your-host-ip:2376/
+pulumi config set docker:certPath '~/.docker'
+pulumi config set docker:caMaterial '~/.docker/ca.pem'
+pulumi config set docker:certMaterial '~/.docker/cert.pem'
+pulumi config set docker:keyMaterial '~/.docker/key.pem'
 ```
 ## Configuration Reference
+### Optional
 
 - `caMaterial` (String) PEM-encoded content of Docker host CA certificate
 - `certMaterial` (String) PEM-encoded content of Docker client certificate
