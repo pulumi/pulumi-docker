@@ -32,4 +32,3 @@ hybrid: true
 team: ecosystem
 pulumiConvert: 1
 registryDocs: true
-npmTrustedPublishing: true
