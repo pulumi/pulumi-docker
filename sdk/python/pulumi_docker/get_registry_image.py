@@ -118,7 +118,7 @@ def get_registry_image(insecure_skip_verify: Optional[_builtins.bool] = None,
         insecure_skip_verify=pulumi.get(__ret__, 'insecure_skip_verify'),
         name=pulumi.get(__ret__, 'name'),
         sha256_digest=pulumi.get(__ret__, 'sha256_digest'))
-def get_registry_image_output(insecure_skip_verify: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+def get_registry_image_output(insecure_skip_verify: pulumi.Input[Optional[_builtins.bool]] = None,
                               name: pulumi.Input[Optional[_builtins.str]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRegistryImageResult]:
     """
