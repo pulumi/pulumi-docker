@@ -9148,15 +9148,15 @@ class DockerBuildArgs:
 
 
 class GetRegistryImageManifestsAuthConfigArgsDict(TypedDict):
-    address: _builtins.str
+    address: pulumi.Input[_builtins.str]
     """
     The address of the Docker registry.
     """
-    password: NotRequired[_builtins.str]
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The password for the Docker registry.
     """
-    username: NotRequired[_builtins.str]
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The username for the Docker registry.
     """
@@ -9164,13 +9164,13 @@ class GetRegistryImageManifestsAuthConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetRegistryImageManifestsAuthConfigArgs:
     def __init__(__self__, *,
-                 address: _builtins.str,
-                 password: Optional[_builtins.str] = None,
-                 username: Optional[_builtins.str] = None):
+                 address: pulumi.Input[_builtins.str],
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param _builtins.str address: The address of the Docker registry.
-        :param _builtins.str password: The password for the Docker registry.
-        :param _builtins.str username: The username for the Docker registry.
+        :param pulumi.Input[_builtins.str] address: The address of the Docker registry.
+        :param pulumi.Input[_builtins.str] password: The password for the Docker registry.
+        :param pulumi.Input[_builtins.str] username: The username for the Docker registry.
         """
         pulumi.set(__self__, "address", address)
         if password is not None:
@@ -9180,38 +9180,38 @@ class GetRegistryImageManifestsAuthConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def address(self) -> _builtins.str:
+    def address(self) -> pulumi.Input[_builtins.str]:
         """
         The address of the Docker registry.
         """
         return pulumi.get(self, "address")
 
     @address.setter
-    def address(self, value: _builtins.str):
+    def address(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "address", value)
 
     @_builtins.property
     @pulumi.getter
-    def password(self) -> Optional[_builtins.str]:
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The password for the Docker registry.
         """
         return pulumi.get(self, "password")
 
     @password.setter
-    def password(self, value: Optional[_builtins.str]):
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
 
     @_builtins.property
     @pulumi.getter
-    def username(self) -> Optional[_builtins.str]:
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The username for the Docker registry.
         """
         return pulumi.get(self, "username")
 
     @username.setter
-    def username(self, value: Optional[_builtins.str]):
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "username", value)
 
 
